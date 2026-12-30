@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Piscina from '../componentes/Piscina.astro';
+import Botao from '../componentes/Botao.astro';
+import Fecho from '../componentes/Fecho.astro';
+import { niveis, falarSesi } from '../data/escola';
+---
+
+<Layout titulo="Aulas de natação e hidroginástica em Uberlândia | Acquagyn" descricao="Natação infantil dos 6 meses aos 13 anos, natação para adultos e hidroginástica em Uberlândia. Piscina coberta e aquecida e aula experimental gratuita.">
+  <Piscina palavra={['AULAS']} boias={[[4, .12, .48, 20, .15], [0, .88, .40, 16, -.2], [2, .80, .80, 15, .1]]} boiasCelular={[[4, .2, .28, 30, .2], [0, .82, .82, 26, -.2]]} titulo="Uma aula para cada fase da vida">
+    <p>A primeira é experimental e gratuita. Você conhece a piscina, a equipe e descobre a turma certa.</p><Botao />
+  </Piscina>
+  <main id="conteudo" class="pagina">
+    <section class="aula largura" id="infantil" aria-labelledby="infantil-t">
+      <div class="aula__texto">
+        <h2 id="infantil-t">Natação infantil</h2>
+        <p class="quem">Dos 6 meses aos 13 anos, duas vezes por semana</p>
+        <p>Os bebês entram na água no colo dos pais. Aos poucos vêm a flutuação, a respiração, a pernada, e os quatro estilos. Uma avaliação indica o nível de cada criança, e ela avança quando está pronta.</p>
+        <div class="acoes"><Botao aula="natação infantil" tipo="azul" /><a class="elo" href="/metodologia">Ver a metodologia</a></div>
+      </div>
+      <ul class="escadinha" aria-label="Os 8 níveis da natação infantil">
+        {niveis.map((n, i) => <li style={`--cor:${n.fundo};--i:${i}`}><a href={`/metodologia#${n.arquivo}`}><img src={`/images/mascotes/${n.arquivo}.webp`} width="512" height="512" alt="" loading="lazy" /><b>{n.nome}</b><span>{n.idade}</span></a></li>)}
+      </ul>
+    </section>
+    <div class="corda" aria-hidden="true"></div>
+    <section class="aula aula--foto largura" id="adultos" aria-labelledby="adultos-t">
+      <figure><img src="/images/pool-1280.webp" srcset="/images/pool-640.webp 640w, /images/pool-960.webp 960w, /images/pool-1280.webp 1280w" sizes="(max-width: 900px) 92vw, 46vw" width="1280" height="960" alt="Piscina coberta da Acquagyn" loading="lazy" /></figure>
+      <div class="aula__texto">
+        <h2 id="adultos-t">Natação para adultos</h2>
+        <p class="quem">Para começar, voltar ou melhorar</p>
+        <p>Aprendizado, técnica e condicionamento, a partir de onde você está hoje. As turmas de adultos acontecem na parceria com o SESI Roosevelt. No atendimento, a equipe confirma unidade e horários.</p>
+        <div class="acoes"><Botao aula="natação para adultos" /><a class="elo" href={falarSesi} target="_blank" rel="noopener noreferrer">Perguntar sobre o SESI</a></div>
+      </div>
+    </section>
+    <div class="corda" aria-hidden="true"></div>
+    <section class="aula aula--foto aula--inversa largura" id="hidro" aria-labelledby="hidro-t">
+      <figure><img src="/images/hidro-1280.webp" srcset="/images/hidro-640.webp 640w, /images/hidro-960.webp 960w, /images/hidro-1280.webp 1280w" sizes="(max-width: 900px) 92vw, 46vw" width="1280" height="960" alt="Turma de hidroginástica da Acquagyn com os braços para cima dentro da piscina" loading="lazy" /></figure>
+      <div class="aula__texto">
+        <h2 id="hidro-t">Hidroginástica</h2>
+        <p class="quem">Adultos e melhor idade, até 4 vezes por semana</p>
+        <p>Uma atividade de baixo impacto para trabalhar mobilidade, fortalecimento e condicionamento. Não precisa saber nadar. A profundidade é segura e há sempre um profissional qualificado acompanhando.</p>
+        <div class="acoes"><Botao aula="hidroginástica" tipo="azul" /></div>
+      </div>
+    </section>
+    <section class="levar" aria-labelledby="levar-t">
+      <div class="largura">
+        <h2 id="levar-t">Na mochila</h2>
+        <ul>{['Maiô ou sunga', 'Touca', 'Óculos de natação', 'Toalha', 'Chinelo'].map((x) => <li>{x}</li>)}</ul>
+        <p>Pranchas, flutuadores e todo o material de aula são da escola.</p>
+      </div>
+    </section>
+  </main>
+  <Fecho />
+</Layout>

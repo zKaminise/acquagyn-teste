@@ -1,35 +1,134 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../sections/Hero.astro';
-import Story from '../sections/Story.astro';
-import Modalities from '../sections/Modalities.astro';
-import Methodology from '../sections/Methodology.astro';
-import Values from '../sections/Values.astro';
-import Facilities from '../sections/Facilities.astro';
-import Trust from '../sections/Trust.astro';
-import Contact from '../sections/Contact.astro';
-import Footer from '../components/Footer.astro';
-import FilmPlayer from '../components/FilmPlayer.astro';
-import Questions from '../sections/Questions.astro';
+import Boiando from '../componentes/Boiando.astro';
+import Botao from '../componentes/Botao.astro';
+import Onda from '../componentes/Onda.astro';
+import Perguntas from '../componentes/Perguntas.astro';
+import Passaporte from '../componentes/Passaporte.astro';
+import { aulas, niveis, duvidas, escola, agendarNivel, falarSesi } from '../data/escola';
 ---
 
-<Layout>
-  <Header />
-  <main id="main">
-    <Hero />
-    <Story />
-    <Modalities />
-    <Methodology />
-    <Values />
-    <Facilities />
-    <Trust />
-    <Questions />
-    <Contact />
+<Layout perguntas={duvidas}>
+  <Fragment slot="cabeca">
+    <link rel="preload" as="image" href="/cena/abertura.webp" media="(min-aspect-ratio: 17/20)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/cena/abertura-celular.webp" media="(max-aspect-ratio: 17/20)" fetchpriority="high" />
+  </Fragment>
+  <div class="mar" aria-hidden="true">
+    <picture><source srcset="/cena/abertura-celular.webp" media="(max-aspect-ratio: 17/20)" /><img src="/cena/abertura.webp" alt="" width="1600" height="900" /></picture>
+    <canvas data-mar></canvas>
+  </div>
+
+  <main id="conteudo" class="home">
+    <section class="cena abertura" id="inicio" data-secao="abertura">
+      <div class="quadro">
+        <div class="borda" data-borda>
+          <h1>Natação e hidroginástica em Uberlândia, desde 1994</h1>
+          <div class="borda__acao">
+            <p>Para bebês a partir de 6 meses, crianças, adultos e melhor idade, em piscina coberta e aquecida.</p>
+            <Botao />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cena aulas" id="modalidades" data-secao="aulas" aria-label="Aulas">
+      {aulas.map((a) => (
+        <div class={`raia raia--${a.id}`}>
+          <article class="tapete">
+            <h2>{a.nome}</h2>
+            <p class="tapete__quem">{a.quem}</p>
+            <p>{a.texto}</p>
+            <ul>{a.fatos.map((f) => <li>{f}</li>)}</ul>
+            <div class="tapete__acao"><Botao aula={a.pedido} tipo={a.id === 'infantil' ? 'azul' : 'amarela'} /><a class="elo" href={a.link[1]}>{a.link[0]}</a></div>
+          </article>
+        </div>
+      ))}
+    </section>
+
+    <section class="cena mergulho" data-secao="mergulho" aria-hidden="true"><div class="quadro"><p>Agora prende a respiração</p></div></section>
+
+    <section class="cena niveis" id="metodologia" data-secao="niveis" aria-labelledby="niveis-t">
+      <div class="quadro">
+        <h2 id="niveis-t">Oito fases, do colo dos pais aos quatro estilos</h2>
+        <ol class="fases">
+          {niveis.map((n, i) => (
+            <li class="fase" data-fase={i} style={`--cor:${n.cor}`}>
+              <img class="fase__mascote" src={`/images/mascotes/${n.arquivo}.webp`} width="512" height="512" alt={`${n.mascote}, mascote do nível ${n.nome}`} loading="lazy" />
+              <div>
+                <p class="fase__idade">{n.idade}</p>
+                <h3 class={n.nome.length > 12 ? 'longo' : undefined}>{n.nome.replace(/ (\d)$/, '\u00a0$1')}</h3>
+                <p class="fase__texto">{n.texto}</p>
+                <ul>{n.aprende.map((c) => <li>{c}</li>)}</ul>
+                <p class="fase__quem">Quem acompanha: <b>{n.mascote}</b>, {n.jeito.toLowerCase()}.</p>
+                <a class="elo" href={agendarNivel(n.nome, n.idade)} target="_blank" rel="noopener noreferrer">Agendar para esta idade</a>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="regua" role="group" aria-label="Escolha a idade da criança">
+          <div class="regua__corda" aria-hidden="true"><i data-boia></i></div>
+          {niveis.map((n, i) => <button type="button" data-ir={i} aria-label={`${n.nome}, ${n.idade}`}><b>{n.marca}{i === 7 ? '+' : ''}</b><span>{n.unidade}</span></button>)}
+        </div>
+      </div>
+    </section>
+
+    <div class="seco">
+      <Onda />
+      <section class="conquistas largura" aria-labelledby="conquistas-t">
+        <div class="conquistas__texto">
+          <h2 id="conquistas-t">Cada conquista ganha um selo</h2>
+          <p>O passaporte do nadador guarda os selos de cada fase, do Primeiro Mergulho ao Mestre Aquático. E a família acompanha a evolução pelo boletim.</p>
+          <Botao href="/metodologia" tipo="azul" texto="Conhecer a metodologia" />
+        </div>
+        <Passaporte />
+      </section>
+
+      <section class="piscina-real" id="estrutura" data-foto aria-labelledby="real-t">
+        <div class="piscina-real__quadro">
+          <img src="/images/pool-1280.webp" srcset="/images/pool-640.webp 640w, /images/pool-1280.webp 1280w" sizes="100vw" width="1280" height="960" alt="Piscina coberta da Acquagyn, com escada de corrimão duplo" loading="lazy" data-foto-a />
+          <img src="/images/hidro-1280.webp" srcset="/images/hidro-640.webp 640w, /images/hidro-1280.webp 1280w" sizes="100vw" width="1280" height="960" alt="Turma de hidroginástica da Acquagyn com os braços para cima dentro da piscina" loading="lazy" data-foto-b />
+          <canvas data-foto-tela aria-hidden="true"></canvas>
+          <h2 id="real-t"><span>Coberta e aquecida.</span><span>E cheia de gente.</span></h2>
+        </div>
+      </section>
+
+      <section class="casa largura" id="acquagyn" aria-labelledby="casa-t">
+        <div class="casa__texto">
+          <h2 id="casa-t">Ensinando Uberlândia a nadar desde 1994</h2>
+          <p>São mais de 30 anos com o mesmo propósito: educação e saúde por meio da água, com um método próprio que vai do bebê à melhor idade.</p>
+          <Botao href="/escola" tipo="azul" texto="Conhecer a escola" />
+        </div>
+        <figure class="casa__a"><img src="/images/materials-960.webp" srcset="/images/materials-640.webp 640w, /images/materials-1280.webp 1280w" sizes="(max-width: 800px) 92vw, 44vw" width="1280" height="960" alt="Estantes com halteres de espuma, pranchas e flutuadores usados nas aulas" loading="lazy" /><figcaption>Todo o material das aulas é da escola</figcaption></figure>
+        <figure class="casa__b"><img src="/images/accessibility-640.webp" srcset="/images/accessibility-640.webp 640w, /images/accessibility-960.webp 960w" sizes="(max-width: 800px) 60vw, 26vw" width="960" height="1280" alt="Escada de acesso à piscina, com corrimão dos dois lados" loading="lazy" /><figcaption>Escada com corrimão dos dois lados</figcaption></figure>
+      </section>
+
+      <section class="sesi" aria-labelledby="sesi-t">
+        <div class="largura">
+          <h2 id="sesi-t">Também no SESI Roosevelt</h2>
+          <p>Natação a partir de 2 anos, para crianças e adultos, e hidroginástica a partir de 15 anos, com a metodologia Acquagyn.</p>
+          <Botao href={falarSesi} texto="Consultar turmas" />
+        </div>
+      </section>
+
+      <Perguntas />
+      <Onda virada />
+    </div>
+
+    <section class="cena fim" id="contato" data-secao="fim" aria-labelledby="fim-t">
+      <div class="quadro">
+        <Boiando boias={[[0, .1, .26, 15, .2], [1, .37, .2, 14, -.1], [2, .63, .2, 14, .05], [4, .9, .26, 15, -.2], [3, .1, .6, 14, -.1], [5, .37, .55, 14, .15], [6, .63, .55, 14, 0], [7, .9, .6, 14, -.1]]} classe="no-largo" />
+        <Boiando boias={[[0, .2, .17, 26, .2], [2, .52, .15, 24, 0], [1, .82, .18, 26, -.1], [3, .16, .37, 25, .1], [4, .84, .38, 26, -.2], [5, .2, .56, 26, .1], [6, .52, .58, 25, 0], [7, .82, .55, 26, -.1]]} classe="no-alto" />
+        <div class="borda" data-borda-fim>
+          <h2 id="fim-t">A aula experimental é gratuita</h2>
+          <div class="borda__acao">
+            <p>{escola.endereco}, {escola.bairro}. {escola.horario}.</p>
+            <Botao texto="Agendar pelo WhatsApp" />
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <Footer />
-  <FilmPlayer />
+  <script>
+    import '../scripts/home.js';
+  </script>
 </Layout>
-<script>
-  import '../scripts/main';
-</script>

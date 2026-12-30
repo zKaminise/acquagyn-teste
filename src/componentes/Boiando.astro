@@ -1,0 +1,11 @@
+---
+/* Os mascotes parados na água, para quem prefere menos movimento ou não tem WebGL.
+   Com a cena 3D ligada ficam escondidos, e por serem "lazy" nem são baixados. */
+import { niveis } from '../data/escola';
+interface Props { boias: number[][]; classe?: string; altura?: number }
+const { boias, classe = '', altura = 1 } = Astro.props;
+---
+
+<div class={`boiando ${classe}`} aria-hidden="true">
+  {boias.map(([i, x, y, tam, gira]) => <img src={`/images/mascotes/${niveis[i].arquivo}.webp`} alt="" loading="lazy" decoding="async" style={`left:${x * 100}%;top:${(y * altura * 100).toFixed(1)}%;width:${tam}vmin;rotate:${gira}rad`} />)}
+</div>

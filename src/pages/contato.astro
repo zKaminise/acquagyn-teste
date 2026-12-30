@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Piscina from '../componentes/Piscina.astro';
+import Perguntas from '../componentes/Perguntas.astro';
+import { escola, duvidas } from '../data/escola';
+const quem = [
+  ['Um bebê', 'A aula é para um bebê (6 meses a 3 anos).'],
+  ['Uma criança', 'A aula é para uma criança (3 a 13 anos).'],
+  ['Eu, na natação', 'Quero fazer natação para adultos.'],
+  ['Eu, na hidro', 'Quero fazer hidroginástica.'],
+];
+---
+
+<Layout titulo="Contato e endereço | Acquagyn, natação em Uberlândia" descricao="Fale com a Acquagyn pelo WhatsApp (34) 3217-1207. Rua Itabira, 783, Daniel Fonseca, Uberlândia, MG. Segunda a quinta, das 6h30 às 20h." perguntas={duvidas}>
+  <Piscina palavra={['CONTATO']} boias={[[1, .11, .46, 18, .15], [6, .89, .42, 17, -.15], [0, .81, .82, 13, .2]]} boiasCelular={[[1, .2, .28, 30, .2], [6, .8, .82, 28, -.1]]} titulo="Fale com a Acquagyn">
+    <p>{escola.horario}, pelo WhatsApp ou pelo telefone {escola.telefone}.</p>
+  </Piscina>
+  <main id="conteudo" class="pagina">
+    <section class="contato largura">
+      <form class="quem-nada" data-quem onsubmit="return false">
+        <fieldset><legend>Quem vai nadar?</legend><div>{quem.map(([n, v], i) => <label><input type="radio" name="quem" value={v} checked={i === 1} /><span>{n}</span></label>)}</div></fieldset>
+        <p class="quem-nada__frase" data-frase>Olá! Gostaria de agendar uma aula experimental na Acquagyn. {quem[1][1]}</p>
+        <a class="prancha prancha--azul" data-envia={escola.whatsapp} href={`${escola.whatsapp}?text=${encodeURIComponent(`Olá! Gostaria de agendar uma aula experimental na Acquagyn. ${quem[1][1]}`)}`} target="_blank" rel="noopener noreferrer">Enviar pelo WhatsApp</a>
+      </form>
+      <address>
+        <h2>Onde fica</h2>
+        <p class="endereco">{escola.endereco}<br />{escola.bairro}</p>
+        <a class="elo" href={escola.mapa} target="_blank" rel="noopener noreferrer">Traçar rota</a>
+        <dl>
+          <div><dt>Horário</dt><dd>{escola.horario}</dd></div>
+          <div><dt>Telefone</dt><dd><a href={escola.telefoneHref}>{escola.telefone}</a></dd></div>
+          <div><dt>E-mail</dt><dd><a href={`mailto:${escola.email}`}>{escola.email}</a></dd></div>
+          <div><dt>Redes</dt><dd><a href={escola.instagram} target="_blank" rel="noopener noreferrer">Instagram</a> <a href={escola.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></dd></div>
+        </dl>
+      </address>
+    </section>
+    <iframe class="mapa" src={escola.mapaEmbutido} title="Mapa: Acquagyn, Rua Itabira, 783, Uberlândia" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <Perguntas titulo="Dúvidas de quem está chegando" />
+  </main>
+</Layout>

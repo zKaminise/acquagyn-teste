@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Piscina from '../componentes/Piscina.astro';
+import Botao from '../componentes/Botao.astro';
+import Fecho from '../componentes/Fecho.astro';
+import { niveis, pilares, diferenciais, ano, agendarNivel } from '../data/escola';
+---
+
+<Layout titulo="Metodologia de natação infantil em 8 níveis | Acquagyn" descricao="Conheça a metodologia Acquagyn: 8 níveis de natação infantil, dos 6 meses aos 13 anos, com avaliação, boletim, passaporte do nadador e um mascote para cada fase.">
+  <Piscina palavra={['MÉTODO']} boias={[[3, .11, .48, 19, .2], [5, .89, .46, 18, -.15], [1, .80, .82, 12.5, .2]]} boiasCelular={[[3, .18, .28, 30, .2], [5, .82, .82, 28, -.2]]} titulo="Um método próprio, do primeiro mergulho aos quatro estilos">
+    <p>São 8 níveis com objetivos claros. A criança sabe o que está conquistando, e a família acompanha.</p><Botao aula="natação infantil" />
+  </Piscina>
+  <main id="conteudo" class="pagina">
+    <section class="boletim" data-fases aria-labelledby="fases-t">
+      <div class="largura">
+        <h2 id="fases-t">Quantos anos tem quem vai nadar?</h2>
+        <div class="boletim__idades" role="tablist" aria-label="Níveis por idade">
+          <div class="regua__corda" aria-hidden="true"><i></i></div>
+          {niveis.map((n, i) => <button type="button" role="tab" id={`aba-${n.arquivo}`} data-id={n.arquivo} aria-controls={`folha-${n.arquivo}`} aria-selected={i === 0 ? 'true' : 'false'}><b>{n.marca}{i === 7 ? '+' : ''}</b><span>{n.unidade}</span></button>)}
+        </div>
+        {niveis.map((n) => (
+          <article class="folha" role="tabpanel" id={`folha-${n.arquivo}`} aria-labelledby={`aba-${n.arquivo}`} style={`--cor:${n.fundo}`} tabindex="0">
+            <div class="folha__mascote"><img src={`/images/mascotes/${n.arquivo}.webp`} width="512" height="512" alt={`${n.mascote}, mascote do nível ${n.nome}`} loading="lazy" /><p><b>{n.mascote}</b>{n.jeito.toLowerCase()}</p></div>
+            <div class="folha__texto">
+              <p class="quem">{n.idade}</p>
+              <h3>{n.nome}</h3>
+              <p>{n.texto}</p>
+              <h4>O que se aprende</h4>
+              <ul class="aprende">{n.aprende.map((c) => <li>{c}</li>)}</ul>
+              <h4>Selos do passaporte</h4>
+              <ul class="selinhos">{n.conquistas.map((c) => <li>{c}</li>)}</ul>
+              <div class="acoes"><Botao href={agendarNivel(n.nome, n.idade)} tipo="azul" texto="Agendar para esta idade" />{n.boletim && <a class="elo" href={`/boletins/${n.boletim}`} target="_blank" rel="noopener">Ver o boletim (PDF)</a>}</div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="pilares largura" aria-labelledby="pilares-t">
+      <h2 id="pilares-t">No que o método se apoia</h2>
+      <dl>{pilares.map(([t, x]) => <div><dt>{t}</dt><dd>{x}</dd></div>)}</dl>
+    </section>
+    <div class="corda" aria-hidden="true"></div>
+    <section class="difere largura" aria-labelledby="difere-t">
+      <h2 id="difere-t">O que a família percebe</h2>
+      <dl>{diferenciais.map(([t, x]) => <div><dt>{t}</dt><dd>{x}</dd></div>)}</dl>
+    </section>
+    <section class="ano" aria-labelledby="ano-t">
+      <div class="largura">
+        <h2 id="ano-t">Um ano dentro d’água</h2>
+        <ol>{ano.map(([m, x]) => <li data-mes><b>{m}</b><span>{x}</span></li>)}</ol>
+      </div>
+    </section>
+  </main>
+  <Fecho titulo="Descubra o nível da sua criança" texto="Na aula experimental gratuita, a equipe avalia e indica por onde começar." aula="natação infantil" />
+</Layout>

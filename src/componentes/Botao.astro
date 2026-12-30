@@ -1,0 +1,8 @@
+---
+import { agendar } from '../data/escola';
+interface Props { aula?: string; href?: string; tipo?: 'amarela' | 'branca' | 'azul'; texto?: string }
+const { aula, href = agendar(aula), tipo = 'amarela', texto = 'Agendar aula grátis' } = Astro.props;
+const fora = href.startsWith('http');
+---
+
+<a class:list={['prancha', `prancha--${tipo}`]} href={href} target={fora ? '_blank' : undefined} rel={fora ? 'noopener noreferrer' : undefined}><slot>{texto}</slot></a>

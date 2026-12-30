@@ -1,0 +1,6 @@
+---
+import Botao from './Botao.astro';
+const { titulo = 'A aula experimental é gratuita', texto = 'Chame no WhatsApp, diga quem vai nadar e a equipe confirma o horário.', aula } = Astro.props;
+---
+
+<section class="fecho"><div class="largura"><h2>{titulo}</h2><p>{texto}</p><Botao aula={aula} tipo="azul" texto="Agendar pelo WhatsApp" /></div></section>

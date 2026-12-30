@@ -1,104 +1,106 @@
 ---
 import '@fontsource-variable/manrope';
-import '../styles/global.css';
+import '../styles/site.css';
+import '../styles/paginas.css';
+import { escola } from '../data/escola';
+import Topo from '../componentes/Topo.astro';
+import Rodape from '../componentes/Rodape.astro';
+
 interface Props {
-  title?: string;
+  titulo?: string;
+  descricao?: string;
   noindex?: boolean;
+  tom?: 'escuro' | 'claro';
+  semRodape?: boolean;
+  perguntas?: readonly (readonly [string, string])[];
 }
-const { title = 'Acquagyn | Natação e Hidroginástica em Uberlândia', noindex = false } =
-  Astro.props;
+const {
+  titulo = 'Acquagyn | Natação e hidroginástica em Uberlândia',
+  descricao = 'Natação para bebês a partir de 6 meses, crianças e adultos, e hidroginástica em piscina coberta e aquecida. Em Uberlândia desde 1994. Agende uma aula experimental gratuita.',
+  noindex = false,
+  semRodape = false,
+  perguntas,
+} = Astro.props;
 const site = Astro.site!;
-const canonical = new URL(Astro.url.pathname, site).href;
-const socialImage = new URL('/images/acquagyn-social.jpg', site).href;
+const caminho = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+const canonical = new URL(caminho, site).href;
+const socialImage = new URL('/images/cartao-social.jpg', site).href;
 const preview = process.env.VERCEL_ENV === 'preview';
 const verification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
-const description =
-  'Desde 1994 em Uberlândia. Natação infantil, natação para adultos e hidroginástica com a metodologia Acquagyn. Agende uma aula experimental.';
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   '@id': 'https://www.acquagyn.com.br/#school',
-  name: 'Acquagyn',
+  name: escola.nome,
   url: 'https://www.acquagyn.com.br/',
-  description,
-  foundingDate: '1994',
+  description: descricao,
+  foundingDate: String(escola.desde),
   telephone: '+553432171207',
-  email: 'michelampk31@gmail.com',
+  email: escola.email,
   logo: 'https://www.acquagyn.com.br/images/logo.png',
-  image: [
-    'https://www.acquagyn.com.br/images/pool-1280.webp',
-    'https://www.acquagyn.com.br/images/hidro-1280.webp',
-  ],
-  hasMap: 'https://www.google.com/maps/search/?api=1&query=Acquagyn+Rua+Itabira+783+Uberlandia',
+  image: ['https://www.acquagyn.com.br/images/pool-1280.webp', 'https://www.acquagyn.com.br/images/hidro-1280.webp'],
+  hasMap: escola.mapa,
   areaServed: { '@type': 'City', name: 'Uberlândia' },
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Rua Itabira, 783, Daniel Fonseca',
-    addressLocality: 'Uberlândia',
-    addressRegion: 'MG',
-    addressCountry: 'BR',
-  },
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
-      opens: '06:30',
-      closes: '20:00',
-    },
-  ],
-  sameAs: ['https://www.instagram.com/acquagyn.natacao/', 'https://www.facebook.com/enacquagyn'],
+  address: { '@type': 'PostalAddress', streetAddress: 'Rua Itabira, 783, Daniel Fonseca', addressLocality: 'Uberlândia', addressRegion: 'MG', addressCountry: 'BR' },
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '06:30', closes: '20:00' }],
+  sameAs: [escola.instagram, escola.facebook],
 };
+const faq = perguntas && { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: perguntas.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
 
 <!doctype html>
-<html lang="pt-BR" class="no-js">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <script is:inline>
-      document.documentElement.classList.remove('no-js');
+      /* "vivo" liga a piscina em 3D. Sem WebGL, sem JavaScript ou com movimento reduzido, o site aparece na versão calma, completa. */
+      (function (d) {
+        var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, guardado = null;
+        try { guardado = localStorage.getItem('movimento'); } catch (e) {}
+        if (guardado) calmo = guardado === 'calmo';
+        var gl = null;
+        try { gl = document.createElement('canvas').getContext('webgl2'); } catch (e) {}
+        if (!calmo && gl && gl.getExtension('EXT_color_buffer_float')) d.classList.add('vivo');
+        d.classList.add('js');
+      })(document.documentElement);
     </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#062e40" />
-    <link
-      rel="preload"
-      as="image"
-      href="/images/water-1672.webp"
-      imagesrcset="/images/water-640.webp 640w, /images/water-1280.webp 1280w, /images/water-1672.webp 1672w"
-      imagesizes="100vw"
-    />
+    <meta name="theme-color" content="#7fe0ef" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..900&display=swap" />
+    <slot name="cabeca" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta
-      name="robots"
-      content={noindex || preview ? 'noindex, follow' : 'index, follow, max-image-preview:large'}
-    />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="robots" content={noindex || preview ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     {verification && <meta name="google-site-verification" content={verification} />}
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="Acquagyn" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Acquagyn — Escola de Natação e Hidroginástica em Uberlândia, desde 1994"
-    />
+    <meta property="og:image:alt" content="Acquagyn, escola de natação e hidroginástica em Uberlândia desde 1994" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descricao} />
     <meta name="twitter:image" content={socialImage} />
-    <meta name="twitter:image:alt" content="Acquagyn — Natação e Hidroginástica em Uberlândia" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    {!noindex && (
-      <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>
-    )}
+    {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    {faq && <script is:inline type="application/ld+json" set:html={JSON.stringify(faq)} />}
   </head>
   <body>
+    <a class="pula" href="#conteudo">Ir para o conteúdo</a>
+    <Topo />
     <slot />
+    {!semRodape && <Rodape />}
+    <script>
+      import '../scripts/comum.js';
+    </script>
   </body>
 </html>

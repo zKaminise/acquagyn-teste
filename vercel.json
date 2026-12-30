@@ -7,12 +7,9 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/sobre", "destination": "/#acquagyn", "permanent": true },
-    { "source": "/servicos", "destination": "/#modalidades", "permanent": true },
-    { "source": "/metodologia", "destination": "/#metodologia", "permanent": true },
-    { "source": "/niveis", "destination": "/#metodologia", "permanent": true },
-    { "source": "/mascotes", "destination": "/#metodologia", "permanent": true },
-    { "source": "/contato", "destination": "/#contato", "permanent": true }
+    { "source": "/sobre", "destination": "/escola", "permanent": true },
+    { "source": "/servicos", "destination": "/aulas", "permanent": true },
+    { "source": "/niveis", "destination": "/metodologia", "permanent": true }
   ],
   "headers": [
     {

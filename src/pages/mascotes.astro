@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Piscina from '../componentes/Piscina.astro';
+import Botao from '../componentes/Botao.astro';
+import Fecho from '../componentes/Fecho.astro';
+import { niveis } from '../data/escola';
+---
+
+<Layout titulo="Mascotes da Acquagyn: a turma que ensina a nadar" descricao="Conheça os 8 mascotes da Acquagyn: Stellinha, Bibi, Acquinha, Tuquinha, Delfi, Luminha, Pitoco e Hipinho. Cada um acompanha uma fase da natação infantil.">
+  <Piscina palavra={['MASCOTES']} celular={['OI!']} boias={[[0, .075, .36, 14, .2], [1, .26, .23, 13, -.1], [2, .5, .22, 13.5, 0], [3, .735, .25, 13, .1], [4, .925, .37, 15, -.25], [5, .15, .77, 14.5, .15], [6, .5, .83, 13.5, 0], [7, .855, .77, 14.5, -.1]]} boiasCelular={[[0, .18, .26, 26, .2], [1, .5, .2, 24, 0], [2, .82, .27, 27, -.1], [3, .13, .55, 24, .3], [4, .87, .56, 26, -.3], [5, .19, .84, 26, .1], [6, .52, .87, 25, 0], [7, .83, .83, 26, -.1]]} titulo="Conheça nossos mascotes">
+    <p>Cada um é craque em uma fase da natação. Eles aparecem nas aulas, no material e nos certificados.</p><Botao aula="natação infantil" />
+  </Piscina>
+  <main id="conteudo" class="pagina">
+    <ul class="turma largura">
+      {niveis.map((n) => (
+        <li class="ficha" id={n.arquivo} style={`--cor:${n.fundo}`}>
+          <img src={`/images/mascotes/${n.arquivo}.webp`} width="512" height="512" alt={`${n.mascote}, ${n.bicho} da Acquagyn`} loading="lazy" />
+          <div>
+            <h2>{n.mascote}</h2>
+            <p class="quem">{n.jeito}</p>
+            <p>{n.sobre}</p>
+            <p><b>Adora:</b> {n.gosta[0].toLowerCase() + n.gosta.slice(1)}.</p>
+            <a class="elo" href={`/metodologia#${n.arquivo}`}>{n.nome}, {n.idade}</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </main>
+  <Fecho titulo="Venha conhecer a turma na piscina" aula="natação infantil" />
+</Layout>

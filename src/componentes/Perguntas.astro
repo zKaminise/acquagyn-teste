@@ -1,0 +1,11 @@
+---
+import { duvidas } from '../data/escola';
+const { titulo = 'Antes do primeiro mergulho' } = Astro.props;
+---
+
+<section class="duvidas largura" id="duvidas" aria-labelledby="duvidas-t">
+  <h2 id="duvidas-t">{titulo}</h2>
+  <div class="duvidas__lista">
+    {duvidas.map(([p, r], i) => <details name="duvidas" open={i === 0}><summary>{p}</summary><p>{r}</p></details>)}
+  </div>
+</section>

@@ -1,0 +1,17 @@
+---
+/* Abertura das páginas internas: a mesma piscina, com o nome da página no fundo. */
+import Boiando from './Boiando.astro';
+interface Props { palavra: string[]; celular?: string[]; boias: number[][]; boiasCelular?: number[][]; titulo: string }
+const { palavra, celular = palavra, boias, boiasCelular = boias.slice(0, 2), titulo } = Astro.props;
+---
+
+<header class="cabeca" data-piscina={JSON.stringify({ palavra, celular, boias, boiasCelular })}>
+  <div class="mar" aria-hidden="true"><img src="/cena/agua.webp" alt="" width="1800" height="900" fetchpriority="high" /><canvas data-mar></canvas><Boiando boias={boias} classe="no-largo" altura={.76} /><Boiando boias={boiasCelular} classe="no-alto" altura={.7} /></div>
+  <div class="borda" data-borda>
+    <h1>{titulo}</h1>
+    <div class="borda__acao"><slot /></div>
+  </div>
+</header>
+<script>
+  import '../scripts/pagina.js';
+</script>

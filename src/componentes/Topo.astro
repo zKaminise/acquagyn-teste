@@ -1,0 +1,21 @@
+---
+import { menu, agendar } from '../data/escola';
+import Logo from './Logo.astro';
+const aqui = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+---
+
+<header class="topo" data-topo>
+  <a class="marca" href="/" aria-label="Acquagyn, página inicial"><Logo /></a>
+  <nav class="menu" aria-label="Principal">
+    {menu.map(([nome, href]) => <a href={href} aria-current={aqui === href ? 'page' : undefined}>{nome}</a>)}
+  </nav>
+  <a class="prancha prancha--p" href={agendar()} target="_blank" rel="noopener noreferrer">Agendar aula grátis</a>
+  <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu-celular"><span></span><span></span><b class="so-leitor">Abrir menu</b></button>
+</header>
+<dialog class="menu-celular" id="menu-celular" aria-label="Menu">
+  <div class="menu-celular__topo"><a class="marca" href="/" aria-label="Acquagyn, página inicial"><Logo /></a><button class="fecha-menu" type="button">Fechar</button></div>
+  <nav aria-label="Principal, no celular">
+    {[['Início', '/'], ...menu].map(([nome, href]) => <a href={href} aria-current={aqui === href ? 'page' : undefined}>{nome}</a>)}
+  </nav>
+  <a class="prancha" href={agendar()} target="_blank" rel="noopener noreferrer">Agendar aula grátis</a>
+</dialog>

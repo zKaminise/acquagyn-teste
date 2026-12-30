@@ -1,15 +1,13 @@
 ---
 export function getStaticPaths() {
   return [
-    { params: { legacy: 'sobre' }, props: { anchor: 'acquagyn' } },
-    { params: { legacy: 'servicos' }, props: { anchor: 'modalidades' } },
-    { params: { legacy: 'metodologia' }, props: { anchor: 'metodologia' } },
-    { params: { legacy: 'niveis' }, props: { anchor: 'metodologia' } },
-    { params: { legacy: 'mascotes' }, props: { anchor: 'metodologia' } },
-    { params: { legacy: 'contato' }, props: { anchor: 'contato' } },
+    { params: { legacy: 'sobre' }, props: { destino: '/escola' } },
+    { params: { legacy: 'servicos' }, props: { destino: '/aulas' } },
+    { params: { legacy: 'niveis' }, props: { destino: '/metodologia' } },
   ];
 }
-const target = `/#${Astro.props.anchor}`;
+const target = Astro.props.destino;
+const canonica = new URL(target, 'https://www.acquagyn.com.br').href;
 ---
 
 <!doctype html>
@@ -18,7 +16,7 @@ const target = `/#${Astro.props.anchor}`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="refresh" content={`0;url=${target}`} />
-    <link rel="canonical" href="https://www.acquagyn.com.br/" />
+    <link rel="canonical" href={canonica} />
     <meta name="robots" content="noindex,follow" />
     <title>Acquagyn — Natação em Uberlândia</title>
   </head>
